@@ -1,7 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Saalim Quadri <danascape@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-plugins { alias(libs.plugins.pvot.android.application) }
+plugins {
+    alias(libs.plugins.pvot.android.application)
+    alias(libs.plugins.dependency.guard)
+}
+
+dependencyGuard { configuration("releaseRuntimeClasspath") { tree = true } }
+
+// The baseline records PvotLib from Maven; a source build through pvotLibDir resolves differently.
+val pvotLibFromSource = providers.gradleProperty("pvotLibDir").isPresent
+
+tasks
+    .matching { it.name.startsWith("dependencyGuard") || it.name.startsWith("dependencyTreeDiff") }
+    .configureEach { enabled = !pvotLibFromSource }
 
 android {
     namespace = "org.prauga.contacts"
