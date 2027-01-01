@@ -16,7 +16,7 @@ Open the project in Android Studio, or:
 ```sh
 ./gradlew assembleDebug            # org.prauga.contacts.dev
 ./gradlew assembleRelease          # org.prauga.contacts
-./gradlew spotlessCheck detekt lintDebug testDebugUnitTest
+./gradlew spotlessCheck detekt dependencyGuard lintDebug testDebugUnitTest
 ./gradlew connectedDebugAndroidTest  # instrumented tests; they add and remove test contacts
 ```
 
